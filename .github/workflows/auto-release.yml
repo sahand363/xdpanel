@@ -1,0 +1,90 @@
+# Every push to main becomes a release, so "Update" in the web panel
+# (and "xdpanel update") always installs what was merged last.
+#
+# - The version is the newest v* tag with the patch number + 1
+#   (v1.3.1 -> v1.3.2). For a minor/major bump push your own tag as before:
+#   release.yml builds it, and this workflow skips a commit that already
+#   carries a v* tag, so nothing is released twice.
+# - Put [skip release] in the commit message to merge without releasing.
+# - A tag made with GITHUB_TOKEN does not start release.yml, so the build is
+#   done here, the same way release.yml does it.
+name: auto-release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: auto-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Next version
+        id: ver
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          git fetch --force --tags origin
+          here=$(git tag --points-at HEAD -l 'v*' 'V*')
+          if [ -n "$here" ]; then
+            echo "HEAD is already tagged ($here): release.yml handles it"
+            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          case "$MSG" in *"[skip release]"*)
+            echo "[skip release] in the commit message"
+            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0;;
+          esac
+          last=$(git tag -l 'v*' 'V*' --sort=-v:refname | grep -E '^[vV]\.?[0-9]+\.[0-9]+\.[0-9]+$' | sed -n 1p || true)
+          [ -n "$last" ] || last=v0.0.0
+          IFS=. read -r major minor patch <<< "$(echo "$last" | sed -E 's/^[vV]\.?//')"
+          patch=$((patch + 1))
+          while git rev-parse -q --verify "refs/tags/v$major.$minor.$patch" >/dev/null; do patch=$((patch + 1)); done
+          next="v$major.$minor.$patch"
+          echo "last tag: $last -> next: $next"
+          {
+            echo "skip=false"
+            echo "last=$last"
+            echo "tag=$next"
+            echo "version=$major.$minor.$patch"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-go@v5
+        if: steps.ver.outputs.skip == 'false'
+        with:
+          go-version-file: go.mod
+      - name: Test
+        if: steps.ver.outputs.skip == 'false'
+        run: go test ./...
+      - name: Build
+        if: steps.ver.outputs.skip == 'false'
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          for arch in amd64 arm64; do
+            CGO_ENABLED=0 GOOS=linux GOARCH=$arch go build -trimpath \
+              -ldflags "-s -w -X main.version=$VERSION" -o dist/xdpanel-linux-$arch .
+          done
+          cd dist && sha256sum * > SHA256SUMS
+      - name: Release notes
+        if: steps.ver.outputs.skip == 'false'
+        env:
+          LAST: ${{ steps.ver.outputs.last }}
+        run: |
+          range=HEAD
+          git rev-parse -q --verify "refs/tags/$LAST" >/dev/null && range="$LAST..HEAD"
+          { echo "Changes:"; echo; git log --no-merges -n 50 --pretty='- %s' "$range"; } > notes.md
+          cat notes.md
+      - uses: softprops/action-gh-release@v2
+        if: steps.ver.outputs.skip == 'false'
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          body_path: notes.md
+          make_latest: "true"
+          files: dist/*
