@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f2">
+<meta name="referrer" content="no-referrer">
+<title>XDPanel</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+.steps{margin:.3rem 0 0;padding-inline-start:1.2rem;line-height:1.8}
+.warnlist{margin:.3rem 0 0;padding-inline-start:1.2rem;line-height:1.75;color:var(--muted)}
+.ways{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}
+.ways .btn.on{border-color:var(--accent);color:var(--accent)}
+.code-big{font-size:1.8rem;font-weight:700;letter-spacing:.12em;direction:ltr;text-align:center;margin:.6rem 0}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;outline:none;direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:12px;min-height:70px}
+.qrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;text-align:center}
+.qrs img{width:220px;height:220px;border-radius:12px;background:#fff;padding:8px}
+.cl{display:grid;grid-template-columns:1.4fr 1.3fr 1fr auto;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.cl:last-child{border-bottom:0}
+.cl .name{font-weight:600;unicode-bidi:plaintext}
+@media(max-width:760px){.cl{grid-template-columns:1fr 1fr}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.25rem .9rem;margin:.5rem 0}
+.kv span:nth-child(odd){color:var(--muted)}
+.ver{font-weight:500;color:var(--muted);font-size:.8rem}
+.thbtn{min-width:34px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+[dir=rtl] .kv .mono{text-align:right}
+.kv{grid-template-columns:max-content 1fr}
+</style>
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form id="loginForm" class="card login-card">
+    <div class="login-head"><div class="brand"><img class="logo" src="icon.svg" alt="" width="22"><span class="dot"></span>XDPanel</div><span class="lang-slot"></span></div>
+    <p class="muted" data-t="loginHint"></p>
+    <label><span data-t="user"></span><input name="user" autocomplete="username" required></label>
+    <label><span data-t="pass"></span><input name="pass" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary wide" data-t="signIn"></button>
+    <p id="loginErr" class="err"></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="brand"><img class="logo" src="icon.svg" alt="" width="22"><span class="dot" id="coreDot"></span>XDPanel <span id="panelVer" class="ver"></span></div>
+    <nav id="tabs">
+      <button data-view="overview" data-t="overview"></button>
+      <button data-view="drive" data-t="drive"></button>
+      <button data-view="clients" data-t="clients"></button>
+      <button data-view="settings" data-t="settings"></button>
+    </nav>
+    <div class="top-actions">
+      <button id="themeBtn" class="btn ghost small thbtn" type="button">◐</button>
+      <span class="lang-slot"></span>
+      <button id="logoutBtn" class="btn ghost small" data-t="logout"></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-overview" class="view">
+      <div class="grid">
+        <div class="card stat"><div class="label" data-t="xrayCore"></div><div class="big"><span id="oXray">—</span></div><div id="oXraySub" class="muted"></div></div>
+        <div class="card stat"><div class="label" data-t="driveStatus"></div><div class="big" id="oDrive">—</div><div id="oDriveSub" class="muted"></div></div>
+        <div class="card stat"><div class="label" data-t="clientsCard"></div><div class="big" id="oClients">—</div><div id="oClientsSub" class="muted"></div></div>
+        <div class="card stat"><div class="label" data-t="traffic"></div><div class="big" id="oTraffic">—</div><div id="oSys" class="muted"></div></div>
+      </div>
+      <div class="card hidden" id="setupCard"><h3 data-t="setupTitle"></h3>
+        <ol class="steps"><li id="st1" data-t="step1"></li><li id="st2" data-t="step2"></li><li id="st3" data-t="step3"></li></ol></div>
+      <div class="card"><h3 data-t="warnTitle"></h3>
+        <ul class="warnlist"><li data-t="warn1"></li><li data-t="warn2"></li><li data-t="warn3"></li><li data-t="warn4"></li></ul></div>
+    </section>
+
+    <section id="view-drive" class="view hidden">
+      <div class="card"><h3 data-t="gAppTitle"></h3>
+        <ol class="howto"><li data-t="gAppHow1"></li><li data-t="gAppHow2"></li><li data-t="gAppHow3"></li><li data-t="gAppHow4"></li></ol>
+        <form id="gClientForm" class="form">
+          <label><span data-t="clientId"></span><input name="clientId" dir="ltr" autocomplete="off"></label>
+          <label><span data-t="clientSecret"></span><input name="clientSecret" dir="ltr" autocomplete="off"></label>
+          <button class="btn primary" data-t="save"></button>
+        </form>
+      </div>
+      <div class="card"><h3 data-t="gSignTitle"></h3>
+        <div class="muted" id="gSignState"></div>
+        <div class="ways"><button class="btn small on" data-way="a" data-t="wayA"></button><button class="btn small" data-way="b" data-t="wayB"></button><button class="btn small" data-way="c" data-t="wayC"></button></div>
+        <div id="way-a" class="way">
+          <p class="muted" data-t="wayAHow"></p>
+          <div class="actions"><button class="btn" id="openSignIn" data-t="openSignIn"></button></div>
+          <label style="margin-top:.6rem"><span data-t="pasteAddr"></span><textarea id="pastedAddr" placeholder="http://127.0.0.1:8085/?code=..."></textarea></label>
+          <div class="actions" style="margin-top:.5rem"><button class="btn primary" id="sendCode" data-t="connect"></button></div>
+        </div>
+        <div id="way-b" class="way hidden">
+          <p class="muted" data-t="wayBHow"></p>
+          <div class="actions"><button class="btn primary" id="devStart" data-t="start"></button></div>
+          <div id="devBox" class="hidden"><div class="code-big" id="devCode"></div>
+            <div class="actions" style="justify-content:center"><a class="btn" id="devLink" target="_blank" rel="noopener" data-t="openLink"></a></div>
+            <p class="muted" id="devState" style="text-align:center"></p></div>
+        </div>
+        <div id="way-c" class="way hidden">
+          <p class="muted" data-t="wayCHow"></p>
+          <label><span data-t="refreshToken"></span><textarea id="rtok"></textarea></label>
+          <div class="actions" style="margin-top:.5rem"><button class="btn primary" id="sendTok" data-t="connect"></button></div>
+        </div>
+      </div>
+      <div class="card"><h3 data-t="gFolderTitle"></h3>
+        <p class="muted" data-t="folderHow"></p>
+        <div class="kv" id="gInfo"></div>
+        <div class="form">
+          <label><span data-t="folderName"></span><input id="fName" dir="ltr"></label>
+          <button class="btn" id="fNew" data-t="newFolder"></button>
+        </div>
+        <div class="form">
+          <label><span data-t="useId"></span><input id="fId" dir="ltr"></label>
+          <button class="btn" id="fUse" data-t="useIt"></button>
+        </div>
+        <div class="actions"><button class="btn" id="gTest" data-t="test"></button><button class="btn danger ghost" id="gForget" data-t="forget"></button></div>
+      </div>
+    </section>
+
+    <section id="view-clients" class="view hidden">
+      <div class="card"><h3 data-t="addClient"></h3>
+        <form id="addForm" class="form">
+          <label><span data-t="name"></span><input name="name" required></label>
+          <label><span data-t="quota"></span><input name="quotaGb" inputmode="decimal" dir="ltr"></label>
+          <label><span data-t="expire"></span><input name="expire" type="date" dir="ltr"></label>
+          <label><span data-t="note"></span><input name="note"></label>
+          <button class="btn primary" data-t="add"></button>
+        </form>
+      </div>
+      <div class="card"><div id="clientList"></div></div>
+    </section>
+
+    <section id="view-settings" class="view hidden">
+      <div class="card"><h3 data-t="xrayTitle"></h3>
+        <div class="kv" id="xInfo"></div>
+        <p class="muted small" data-t="sameVer"></p>
+        <div class="form">
+          <label><span data-t="installVer"></span><input id="xVer" dir="ltr" placeholder="26.12.22"></label>
+          <button class="btn primary" id="xInstall" data-t="install"></button>
+          <button class="btn" id="xRestart" data-t="restart"></button>
+        </div>
+        <pre class="log hidden" id="xLog"></pre>
+      </div>
+      <form class="card" id="setForm"><h3 data-t="tuneTitle"></h3>
+        <p class="muted small" data-t="tuneHow"></p>
+        <div class="form">
+          <label><span data-t="linkAddr"></span><input name="publicHost" dir="ltr"></label>
+          <label><span data-t="socksPort"></span><input name="socksPort" dir="ltr" placeholder="10808"></label>
+          <label><span>segmentBytes</span><input name="segmentBytes" dir="ltr" placeholder="524288"></label>
+          <label><span>flushIntervalMs</span><input name="flushIntervalMs" dir="ltr" placeholder="10"></label>
+          <label><span>pollIntervalMs</span><input name="pollIntervalMs" dir="ltr" placeholder="50"></label>
+          <label><span>maxPollIntervalMs</span><input name="maxPollIntervalMs" dir="ltr" placeholder="200"></label>
+          <label><span>eagerWindowMs</span><input name="eagerWindowMs" dir="ltr" placeholder="2000"></label>
+          <label><span>sessionTtlSeconds</span><input name="sessionTtlSeconds" dir="ltr" placeholder="300"></label>
+          <label><span>concurrency</span><input name="concurrency" dir="ltr" placeholder="64"></label>
+        </div>
+        <h3 data-t="frontTitle"></h3>
+        <p class="muted small" data-t="frontHow"></p>
+        <div class="form">
+          <label><span data-t="frontAddr"></span><input name="frontAddress" dir="ltr"></label>
+          <label><span data-t="frontSni"></span><input name="frontSni" dir="ltr"></label>
+          <button class="btn primary" data-t="save"></button>
+        </div>
+      </form>
+      <div class="card"><h3 data-t="keysTitle"></h3><p class="muted small" data-t="keysHow"></p>
+        <button class="btn danger" id="newKeys" data-t="newKeys"></button></div>
+      <div class="card"><h3 data-t="panelTitle"></h3><div class="kv" id="pInfo"></div>
+        <button class="btn" id="pUpdate" data-t="update"></button></div>
+      <form class="card" id="passForm"><h3 data-t="loginTitle"></h3>
+        <div class="form">
+          <label><span data-t="user"></span><input name="user" autocomplete="username"></label>
+          <label><span data-t="oldPass"></span><input name="old" type="password" autocomplete="current-password" required></label>
+          <label><span data-t="newPass"></span><input name="new" type="password" autocomplete="new-password"></label>
+          <button class="btn primary" data-t="save"></button>
+        </div>
+      </form>
+      <div class="card"><h3 data-t="backupTitle"></h3><p class="muted small" data-t="backupHow"></p>
+        <div class="actions"><a class="btn" id="backupDl" data-t="backupDl"></a>
+          <label class="btn" style="flex-direction:row"><span data-t="restore"></span><input type="file" id="restoreFile" accept=".json,application/json" hidden></label></div></div>
+      <div class="card"><div class="row-between"><h3 data-t="logsTitle"></h3>
+        <div class="actions"><button class="btn small" data-log="xray" data-t="logsXray"></button><button class="btn small" data-log="panel" data-t="logsPanel"></button></div></div>
+        <pre class="log" id="logBox"></pre></div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden"><div class="card modal-card wide" id="modalCard"></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="i18n.js"></script>
+<script src="langpick.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
