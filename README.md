@@ -21,9 +21,9 @@ The installer prints the panel link, username and password, installs the latest 
 2. **Panel → Google Drive.** Paste the client ID and secret and sign in. After you allow access the browser lands on a `127.0.0.1` page that does not load: copy that whole address into the panel. The folder is created.
 3. **Panel → Clients.** Add a client and give them the config (QR or file). In v2rayNG: `+` → Import custom config. In v2rayN: Configuration → Add custom config.
 
-**Full step-by-step guide in Persian:** [`docs/guide-fa.html`](docs/guide-fa.html) (also linked inside the panel).
+**Full step-by-step guide in Persian:** [xdpanel.sahandstudio.online/guide-fa.html](https://xdpanel.sahandstudio.online/guide-fa.html) (also linked inside the panel; source in `docs/guide-fa.html`).
 
-**راهنمای کامل فارسی:** [`docs/guide-fa.html`](docs/guide-fa.html) — داخل پنل هم در بخش گوگل درایو دکمه‌اش هست.
+**راهنمای کامل فارسی:** [xdpanel.sahandstudio.online/guide-fa.html](https://xdpanel.sahandstudio.online/guide-fa.html) — داخل پنل هم در بخش گوگل درایو دکمه‌اش هست.
 
 ## Know before you share
 
