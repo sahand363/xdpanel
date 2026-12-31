@@ -17,15 +17,20 @@ The installer prints the panel link, username and password, installs the latest 
 
 ## Set up
 
-1. **Google app.** At console.cloud.google.com: create a project, enable the Google Drive API, set the OAuth consent screen to External and **publish** it (in Testing mode Google ends the sign-in after 7 days), then create an OAuth client ID: *Desktop app* (sign-in link) or *TVs and Limited Input devices* (device code). Use a separate Google account for this.
-2. **Panel → Google Drive.** Paste the client ID and secret, sign in, and the folder is created.
+1. **Google app.** Use a separate Google account. At console.cloud.google.com: create a project and enable the Google Drive API. In *Google Auth Platform → Branding* set the app name, support email and developer contact, leave the logo empty, and fill in a home page, privacy policy and terms link plus the authorized domain (ready-made pages are in [`docs/`](docs/); host them with GitHub Pages from `/docs`). Then *Audience → Publish app* (in Testing mode Google ends the sign-in after 7 days). Finally *Clients → Create client*: *Desktop app* (sign-in link) or *TVs and Limited Input devices* (device code).
+2. **Panel → Google Drive.** Paste the client ID and secret and sign in. After you allow access the browser lands on a `127.0.0.1` page that does not load: copy that whole address into the panel. The folder is created.
 3. **Panel → Clients.** Add a client and give them the config (QR or file). In v2rayNG: `+` → Import custom config. In v2rayN: Configuration → Add custom config.
+
+**Full step-by-step guide in Persian:** [`docs/guide-fa.html`](docs/guide-fa.html) (also linked inside the panel).
+
+**راهنمای کامل فارسی:** [`docs/guide-fa.html`](docs/guide-fa.html) — داخل پنل هم در بخش گوگل درایو دکمه‌اش هست.
 
 ## Know before you share
 
 * Every client config contains the Google Drive keys. Share only with people you trust.
 * Latency is high; browsing and messaging work, calls and games suffer.
 * Google limits requests per account.
+* Signing in to Google again in the panel issues a new key: give every client a fresh config afterwards.
 * Clients must run the **same Xray version** as the server (check *Settings → Xray*; install a specific version there or with `xdpanel install-xray 26.12.22`).
 
 ## Commands
