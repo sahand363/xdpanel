@@ -278,7 +278,7 @@
   function loadSettings() {
     api("settings").then(function (s) {
       var f = $("#setForm");
-      Object.keys(s).forEach(function (k) { if (f[k] && f[k].tagName === "INPUT") f[k].value = s[k] || ""; });
+      Object.keys(s).forEach(function (k) { if (f[k] && (f[k].tagName === "INPUT" || f[k].tagName === "SELECT")) f[k].value = s[k] || ""; });
     }).catch(err);
     kv($("#xInfo"), [[t("current"), (st && st.xray.version) || "—"], [t("latest"), "…"]]);
     api("xray/latest").then(function (d) { kv($("#xInfo"), [[t("current"), d.current || "—"], [t("latest"), d.latest || d.error || "—"]]); }).catch(function () {});
@@ -293,7 +293,7 @@
   }
   $("#setForm").onsubmit = function (e) {
     e.preventDefault(); var f = e.target, b = {};
-    $$("input", f).forEach(function (i) { b[i.name] = i.value; });
+    $$("input,select", f).forEach(function (i) { b[i.name] = i.value; });
     busy(f.querySelector("button"), api("settings", { body: b })).then(function () { toast(t("saved")); }).catch(err);
   };
   $("#newKeys").onclick = function (e) {

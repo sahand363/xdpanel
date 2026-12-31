@@ -703,7 +703,7 @@ func (a *App) settings(w http.ResponseWriter, r *http.Request) {
 			out = map[string]any{
 				"segmentBytes": x.SegmentBytes, "flushIntervalMs": x.FlushMs, "pollIntervalMs": x.PollMs,
 				"maxPollIntervalMs": x.MaxPollMs, "sessionTtlSeconds": x.SessionTTL, "concurrency": x.Concurrency,
-				"eagerWindowMs": x.EagerMs, "frontAddress": x.FrontAddress, "frontSni": x.FrontSNI,
+				"eagerWindowMs": x.EagerMs, "frontAddress": x.FrontAddress, "frontSni": x.FrontSNI, "logLevel": logLevel(s),
 				"socksPort": x.SocksPort, "publicHost": s.Panel.PublicHost, "encryption": x.Encryption != "",
 			}
 		})
@@ -744,6 +744,9 @@ func (a *App) settings(w http.ResponseWriter, r *http.Request) {
 	_ = a.s.Edit(func(s *Store) error {
 		x.Decryption, x.Encryption, x.ApiPort = s.XD.Decryption, s.XD.Encryption, s.XD.ApiPort
 		x.FrontAddress, x.FrontSNI = str("frontAddress"), str("frontSni")
+		if lv := str("logLevel"); logLevels[lv] {
+			x.LogLevel = lv
+		}
 		s.XD = x
 		if h := str("publicHost"); h != "" {
 			s.Panel.PublicHost = h

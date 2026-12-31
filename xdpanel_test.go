@@ -43,6 +43,9 @@ func TestClientConfigHasMuxAndSecrets(t *testing.T) {
 	if sec := xs["secrets"].([]string); len(sec) != 3 || sec[2] != "rt" {
 		t.Fatalf("secrets = %v", sec)
 	}
+	if out["settings"].(map[string]any)["address"] != driveHost {
+		t.Fatal("client must dial a Google host, not a placeholder")
+	}
 	if xs["concurrency"] != 32 {
 		t.Fatal("concurrency missing on the client")
 	}

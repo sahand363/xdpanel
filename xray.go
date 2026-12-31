@@ -34,6 +34,17 @@ const (
 	defaultSock = 10808
 )
 
+const driveHost = "www.googleapis.com"
+
+var logLevels = map[string]bool{"debug": true, "info": true, "warning": true, "error": true, "none": true}
+
+func logLevel(s *Store) string {
+	if logLevels[s.XD.LogLevel] {
+		return s.XD.LogLevel
+	}
+	return "warning"
+}
+
 func xrayConfigPath(dir string) string { return filepath.Join(dir, "xray.json") }
 
 func run(timeout time.Duration, name string, args ...string) (string, error) {
@@ -301,7 +312,7 @@ func serverConfig(s *Store, now time.Time) map[string]any {
 		}
 	}
 	return map[string]any{
-		"log":    map[string]any{"loglevel": "warning"},
+		"log":    map[string]any{"loglevel": logLevel(s)},
 		"api":    map[string]any{"tag": "api", "listen": fmt.Sprintf("127.0.0.1:%d", s.XD.ApiPort), "services": []string{"StatsService"}},
 		"stats":  map[string]any{},
 		"policy": map[string]any{"levels": map[string]any{"0": map[string]any{"statsUserUplink": true, "statsUserDownlink": true}}},
@@ -331,7 +342,12 @@ func clientConfig(s *Store, c *Client) map[string]any {
 		sock = defaultSock
 	}
 	stream := map[string]any{"network": "xdrive", "xdriveSettings": xdriveSettings(s, true)}
+	// Since Xray 26.12 the client dials the outbound's address for every
+	// Google request (it acts as the front), so it must be a Google host,
+	// never a placeholder. The fronting field replaces it.
+	dial := driveHost
 	if s.XD.FrontAddress != "" {
+		dial = s.XD.FrontAddress
 		stream["address"] = s.XD.FrontAddress
 	}
 	if s.XD.FrontSNI != "" {
@@ -340,7 +356,7 @@ func clientConfig(s *Store, c *Client) map[string]any {
 	}
 	return map[string]any{
 		"remarks": "XDPanel " + c.Name,
-		"log":     map[string]any{"loglevel": "warning"},
+		"log":     map[string]any{"loglevel": logLevel(s)},
 		"dns":     map[string]any{"servers": []string{"1.1.1.1", "8.8.8.8"}},
 		"inbounds": []any{
 			map[string]any{"tag": "socks", "listen": "127.0.0.1", "port": sock, "protocol": "socks",
@@ -351,7 +367,7 @@ func clientConfig(s *Store, c *Client) map[string]any {
 		"outbounds": []any{
 			map[string]any{
 				"tag": "proxy", "protocol": "vless",
-				"settings":       map[string]any{"address": "127.0.0.1", "port": 443, "id": c.ID, "encryption": s.XD.Encryption},
+				"settings":       map[string]any{"address": dial, "port": 443, "id": c.ID, "encryption": s.XD.Encryption},
 				"mux":            map[string]any{"enabled": true},
 				"streamSettings": stream,
 			},

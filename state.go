@@ -58,6 +58,7 @@ type XDCfg struct {
 	EagerMs      int    `json:"eagerWindowMs,omitempty"`
 	FrontAddress string `json:"frontAddress,omitempty"` // domain fronting: IP/host the client dials
 	FrontSNI     string `json:"frontSni,omitempty"`     // domain fronting: TLS server name
+	LogLevel     string `json:"logLevel,omitempty"`     // server and client configs; "" = warning
 	ApiPort      int    `json:"apiPort,omitempty"`      // Xray stats API, 127.0.0.1 only
 	SocksPort    int    `json:"socksPort,omitempty"`    // client config's local SOCKS port
 }

@@ -50,7 +50,7 @@ en: {
   enabled: "Enabled", close: "Close", saved: "Saved",
   linkAddr: "Address for links (IP or domain)", socksPort: "Local SOCKS port in client configs (HTTP = +1)",
   tuneTitle: "XDRIVE tuning", tuneHow: "Leave empty to use Xray's defaults (shown in grey). Concurrency, flush and poll values act on the side that sets them; they are put in both server and client configs.",
-  frontTitle: "Domain fronting (optional)", frontHow: "If Google Drive's address is blocked but another Google address works, set the address the client dials and the TLS name. Leave empty for normal use.",
+  frontTitle: "Domain fronting (optional)", frontHow: "Clients dial www.googleapis.com by default. If that is blocked but another Google IP or host works, put it here (and a TLS name if needed).",
   frontAddr: "Address to dial", frontSni: "TLS server name",
   keysTitle: "VLESS Encryption keys", keysHow: "Making new keys disconnects every client until they get the new config.", newKeys: "Make new keys",
   keysAsk: "Make new keys? Every client must import the new config.",
@@ -61,6 +61,7 @@ en: {
   backupTitle: "Backup and restore", backupHow: "One file with the login, Google keys and clients. Keep it private.", backupDl: "Download backup", restore: "Restore from file",
   restoreAsk: "Replace all settings and clients with this backup?",
   logsTitle: "Logs", logsXray: "Xray", logsPanel: "Panel", refresh: "Refresh",
+  logLevel: "Log level (server and client configs; debug only while testing)",
   working: "Working…", done: "Done", theme: "Theme", language: "Language", search: "Search"
 },
 fa: {
@@ -112,7 +113,7 @@ fa: {
   enabled: "روشن", close: "بستن", saved: "ذخیره شد",
   linkAddr: "نشانی برای لینک‌ها (آی‌پی یا دامنه)", socksPort: "درگاه ساکس محلی در تنظیمات کاربر (اچ‌تی‌تی‌پی = یکی بیشتر)",
   tuneTitle: "تنظیم دقیق ایکس‌درایو", tuneHow: "خالی بگذارید تا پیش‌فرض ایکس‌ری (خاکستری) به کار رود. این مقادیر در تنظیمات سرور و کاربر هر دو گذاشته می‌شوند.",
-  frontTitle: "جبهه‌گیری دامنه (اختیاری)", frontHow: "اگر نشانی گوگل درایو بسته است ولی نشانی دیگری از گوگل باز است، نشانی اتصال و نام TLS را بگذارید. برای حالت عادی خالی بماند.",
+  frontTitle: "جبهه‌گیری دامنه (اختیاری)", frontHow: "کاربران به‌طور پیش‌فرض به www.googleapis.com وصل می‌شوند. اگر آن بسته است ولی آی‌پی یا نشانی دیگری از گوگل باز است، این‌جا بگذارید (و در صورت نیاز نام TLS).",
   frontAddr: "نشانی اتصال", frontSni: "نام سرور TLS",
   keysTitle: "کلیدهای رمزنگاری ولس", keysHow: "ساخت کلید تازه همه‌ی کاربران را قطع می‌کند تا تنظیمات تازه را بگیرند.", newKeys: "ساخت کلید تازه",
   keysAsk: "کلید تازه ساخته شود؟ همه‌ی کاربران باید تنظیمات تازه را وارد کنند.",
@@ -123,6 +124,7 @@ fa: {
   backupTitle: "پشتیبان و بازگردانی", backupHow: "یک فایل با ورود پنل، کلیدهای گوگل و کاربران. آن را پیش خودتان نگه دارید.", backupDl: "دریافت پشتیبان", restore: "بازگردانی از فایل",
   restoreAsk: "همه‌ی تنظیمات و کاربران با این پشتیبان جایگزین شود؟",
   logsTitle: "گزارش‌ها", logsXray: "ایکس‌ری", logsPanel: "پنل", refresh: "تازه کردن",
+  logLevel: "سطح گزارش (سرور و تنظیمات کاربر؛ debug فقط هنگام آزمایش)",
   working: "در حال انجام…", done: "انجام شد", theme: "پوسته", language: "زبان", search: "جستجو"
 }
 };
