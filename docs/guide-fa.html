@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>راهنمای کامل راه‌اندازی XDPanel</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn.woff2) format("woff2")}
+:root{color-scheme:light dark}
+body{font-family:Vazirmatn,Tahoma,sans-serif;max-width:820px;margin:0 auto;padding:24px 18px 60px;line-height:2;font-size:16px}
+h1{font-size:1.6rem;margin:.2rem 0}h2{font-size:1.2rem;margin:2rem 0 .4rem;border-bottom:1px solid #8884;padding-bottom:.2rem}
+.en,code{direction:ltr;unicode-bidi:isolate}code{font-family:ui-monospace,monospace;background:#8882;padding:1px 6px;border-radius:5px;font-size:.9em}
+.note{background:#e8a20022;border-inline-start:4px solid #e8a200;padding:8px 14px;border-radius:8px;margin:12px 0}
+.ok{background:#0a72;border-inline-start:4px solid #0a7;padding:8px 14px;border-radius:8px;margin:12px 0}
+li{margin:.3rem 0}table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #8886;padding:4px 10px}
+small{opacity:.7}nav a{margin-inline-end:10px}
+</style></head><body>
+<h1>راهنمای کامل راه‌اندازی XDPanel</h1>
+<small>به‌روز شده: ۲۰۲۷-۰۱-۰۱ · بر اساس یک راه‌اندازی واقعی و آزمایش‌شده</small>
+
+<div class="note"><b>پیش از شروع:</b> یک حساب گوگل <b>جدا و کم‌اهمیت</b> بسازید و همه‌ی کارها را با آن انجام دهید، نه حساب اصلی. استفاده از درایو به‌عنوان تونل در قوانین گوگل صریحاً ممنوع نیست ولی مجاز هم نیست؛ بدترین پیامد بسته شدن همان حساب است. سرور هم باید <b>خارج از ایران</b> باشد، چون اینترنت کاربر از سرور بیرون می‌رود.</div>
+
+<nav><a href="#s1">۱. پروژه</a><a href="#s2">۲. صفحه‌ها</a><a href="#s3">۳. Branding</a><a href="#s4">۴. انتشار</a><a href="#s5">۵. کلاینت</a><a href="#s6">۶. پنل</a><a href="#s7">۷. گوشی</a><a href="#s8">۸. نکته‌ها</a><a href="#s9">۹. عیب‌یابی</a></nav>
+
+<h2 id="s1">۱. ساختن پروژه و روشن کردن Drive API</h2>
+<ol>
+<li>به <span class="en">console.cloud.google.com</span> بروید و با حساب جدا وارد شوید. بالای صفحه یک پروژه بسازید یا همان <span class="en">My First Project</span> را انتخاب کنید.</li>
+<li>منو: <span class="en">APIs &amp; Services → Library</span>، عبارت <span class="en">Google Drive API</span> را جستجو کنید و <span class="en">Enable</span> بزنید.</li>
+<li>اگر دکمه‌ی Enable کم‌رنگ بود یا به‌جایش <span class="en">Manage</span> آمد، یعنی از قبل روشن است.</li>
+</ol>
+
+<h2 id="s2">۲. سه صفحه‌ی عمومی (خانه، حریم خصوصی، شرایط)</h2>
+<p>گوگل بدون این سه نشانی اجازه‌ی انتشار نمی‌دهد. متن آماده‌ی آن‌ها در پوشه‌ی <code>docs</code> مخزن XDPanel هست. ساده‌ترین راه، میزبانی رایگان خود گیت‌هاب است:</p>
+<ol>
+<li>مخزن XDPanel را در حساب گیت‌هاب خودتان <span class="en">Fork</span> کنید.</li>
+<li>در مخزن خودتان: <span class="en">Settings → Pages</span> → <span class="en">Source: Deploy from a branch</span> → شاخه‌ی <code>main</code> و پوشه‌ی <code>/docs</code> → <span class="en">Save</span>.</li>
+<li>بعد از یکی دو دقیقه، نشانی سایت بالای همان صفحه نشان داده می‌شود (شکل کلی: <code>username.github.io/xdpanel</code>).</li>
+<li><b>دامنه‌ی شخصی (اختیاری):</b> فایل <code>docs/CNAME</code> را باز کنید و دامنه‌ی خودتان را بنویسید (یا پاکش کنید اگر دامنه ندارید). در پنل دامنه یک رکورد <code>CNAME</code> با نام زیردامنه و مقدار <code>username.github.io</code> بسازید (در کلادفلر: <span class="en">DNS only</span>). وقتی در Pages نوشت <span class="en">DNS check successful</span>، تیک <span class="en">Enforce HTTPS</span> را بزنید.</li>
+<li>هر سه صفحه را در مرورگر باز کنید تا مطمئن شوید با https بالا آمده‌اند.</li>
+</ol>
+
+<h2 id="s3">۳. Branding</h2>
+<p>منو: <span class="en">Google Auth Platform → Branding</span> (اگر اولین بار است، <span class="en">Get started</span> بزنید و نوع <span class="en">External</span> را انتخاب کنید).</p>
+<table>
+<tr><th>فیلد</th><th>مقدار</th></tr>
+<tr><td class="en">App name</td><td>هر نامی، مثلاً XDPanel</td></tr>
+<tr><td class="en">User support email</td><td>جیمیل همان حساب</td></tr>
+<tr><td class="en">App logo</td><td><b>خالی بگذارید</b> (لوگو یعنی نیاز به بررسی گوگل)</td></tr>
+<tr><td class="en">Application home page</td><td>نشانی صفحه‌ی خانه از مرحله‌ی ۲</td></tr>
+<tr><td class="en">Privacy policy link</td><td>همان نشانی + <code>privacy.html</code></td></tr>
+<tr><td class="en">Terms of service link</td><td>همان نشانی + <code>terms.html</code></td></tr>
+<tr><td class="en">Authorized domains</td><td>دامنه‌ی اصلی بدون https و بدون مسیر؛ مثلاً <code>example.com</code> یا <code>username.github.io</code></td></tr>
+<tr><td class="en">Developer contact</td><td>جیمیل همان حساب</td></tr>
+</table>
+<p>در آخر <span class="en">Save</span>. اگر Save کم‌رنگ است یعنی تغییر ذخیره‌نشده‌ای ندارید.</p>
+
+<h2 id="s4">۴. انتشار برنامه (خیلی مهم)</h2>
+<ol>
+<li>منو: <span class="en">Google Auth Platform → Audience</span> → <span class="en">Publish app</span> → <span class="en">Confirm</span>.</li>
+<li>وضعیت باید <span class="en">In production</span> شود. تا وقتی لوگو نگذاشته‌اید، بیش از ۱۰ دامنه ندارید و دسترسی حساس نمی‌خواهید، بررسی گوگل لازم نیست.</li>
+</ol>
+<div class="note"><b>چرا مهم است؟</b> طبق مستندات گوگل، در حالت <span class="en">Testing</span> کلید ورود فقط ۷ روز اعتبار دارد و بعد همه‌ی کانفیگ‌ها از کار می‌افتند. در حالت انتشار، کلید تاریخ انقضای ثابتی ندارد.<br>
+اگر فعلاً نمی‌خواهید منتشر کنید: در همان صفحه در <span class="en">Test users</span> جیمیل خودتان را اضافه کنید، وگرنه ورود با خطای <code>403 access_denied</code> رد می‌شود؛ ولی هر ۷ روز باید دوباره وارد شوید و کانفیگ‌ها را از نو بدهید.</div>
+
+<h2 id="s5">۵. ساختن کلاینت (Client ID و Secret)</h2>
+<ol>
+<li>منو: <span class="en">Google Auth Platform → Clients → Create client</span>.</li>
+<li><span class="en">Application type</span>: برای راه «الف» پنل نوع <span class="en">Desktop app</span>، برای راه «ب» نوع <span class="en">TVs and Limited Input devices</span>. نام دلخواه، بعد <span class="en">Create</span>.</li>
+<li>شناسه (که با <code>.apps.googleusercontent.com</code> تمام می‌شود) و رمز (<code>GOCSPX-…</code>) را کپی کنید. اگر بعداً پیدایشان نکردید، روی نام کلاینت در همان فهرست بزنید.</li>
+<li>مطمئن شوید بالای صفحه همان پروژه‌ای انتخاب شده که در مراحل قبل تنظیم کردید.</li>
+</ol>
+
+<h2 id="s6">۶. وصل کردن پنل به گوگل</h2>
+<ol>
+<li>در پنل، بخش <b>گوگل درایو</b>: شناسه و رمز کلاینت را بگذارید و ذخیره کنید.</li>
+<li>«باز کردن ورود گوگل» را بزنید و با همان حساب جدا وارد شوید.</li>
+<li>اگر نوشت <span class="en">Google hasn't verified this app</span>: <span class="en">Advanced</span> → <span class="en">Go to … (unsafe)</span> → اجازه بدهید. (این برنامه‌ی خودتان است.)</li>
+<li>بعد مرورگر به صفحه‌ای می‌رود که با <code>127.0.0.1</code> شروع می‌شود و <b>باز نمی‌شود؛ این درست است</b>. کل نشانی نوار بالای مرورگر را کپی کنید و در کادر پنل بچسبانید.</li>
+<li>«آزمایش درایو» را بزنید؛ پوشه‌ای با نام <code>xdpanel-…</code> خودکار در درایو ساخته می‌شود.</li>
+</ol>
+
+<h2 id="s7">۷. ساختن کاربر و وارد کردن در گوشی</h2>
+<ol>
+<li>در پنل کاربر بسازید (می‌توانید سقف حجم و تاریخ انقضا بگذارید).</li>
+<li><b>نسخه‌ی اکس‌ری گوشی و سرور باید یکی باشد.</b> نسخه‌ی سرور در تنظیمات پنل دیده می‌شود. نمونه (۲۰۲۶-۱۲-۳۱): <span class="en">v2rayNG 2.4.9</span> با اکس‌ری <span class="en">26.12.22</span> و <span class="en">v2rayNG 2.4.10</span> با <span class="en">26.12.31</span>. ویندوز: <span class="en">v2rayN</span> نسخه‌ی پیش‌انتشار با پشتیبانی XDRIVE.</li>
+<li><b>روش ساده:</b> «کپی تنظیمات» در پنل، بعد در v2rayNG دکمه‌ی <span class="en">+</span> → <span class="en">Import custom config from clipboard</span>. یا کیوآر تنظیمات را اسکن کنید.</li>
+<li><b>روش اشتراک:</b> لینک ساب را در بخش <span class="en">Subscription group</span> اضافه کنید. اگر لینک http است، پایین همان صفحه <span class="en">Allow insecure HTTP address</span> را روشن کنید، وگرنه <span class="en">Invalid URL</span> می‌دهد. لینک ساب فقط وقتی به‌روز می‌شود که پنل از شبکه‌ی گوشی باز باشد.</li>
+<li>تست تأخیر v2rayNG ممکن است <span class="en">Fail</span> بدهد چون این روش کند است؛ به‌جایش وصل شوید و ۲۰ ثانیه یک سایت را باز کنید.</li>
+</ol>
+
+<h2 id="s8">۸. نکته‌های مهم</h2>
+<ul>
+<li>کلید ورود گوگل داخل هر کانفیگ است. <b>هر بار در پنل دوباره وارد گوگل شوید، باید همه‌ی کانفیگ‌ها را از نو بدهید.</b> پس بی‌دلیل دوباره وارد نشوید.</li>
+<li>کلید (در حالت انتشار) فقط وقتی باطل می‌شود که دسترسی برنامه را در حساب گوگل لغو کنید، ۶ ماه اصلاً استفاده نشود، یا بیش از ۱۰۰ بار برای همین کلاینت وارد شوید (قدیمی‌ترین بی‌صدا باطل می‌شود).</li>
+<li>کانفیگ به درایو دسترسی می‌دهد؛ فقط به افراد مطمئن بدهید و جایی منتشر نکنید.</li>
+<li>سقف رسمی گوگل: هر کاربر ۳۲۵٬۰۰۰ واحد در دقیقه؛ فهرست گرفتن ۱۰۰ و نوشتن ۵۰ واحد. هر اتصال باز مدام پوشه را چک می‌کند؛ پس کاربر هم‌زمان کم، کار سبک (پیام‌رسان و وب‌گردی)، بدون ویدیوی طولانی و دانلود بزرگ. مصرف: <span class="en">APIs &amp; Services → Google Drive API → Quotas &amp; System Limits</span>.</li>
+<li>برای شرایط قطعی اینترنت: کانفیگ‌ها را از قبل روی گوشی‌ها بگذارید، انقضا و حجم را بلند بگیرید و نسخه‌ی اکس‌ری را دیگر عوض نکنید. فقط تا وقتی کار می‌کند که گوگل از داخل باز باشد.</li>
+</ul>
+
+<h2 id="s9">۹. عیب‌یابی</h2>
+<table>
+<tr><th>نشانه</th><th>علت و راه‌حل</th></tr>
+<tr><td><span class="en">Publish app</span> کم‌رنگ است</td><td>Branding کامل نیست؛ سه نشانی صفحه‌ها و دامنه‌ی مجاز را بگذارید (مرحله‌ی ۲ و ۳).</td></tr>
+<tr><td><code>403 access_denied</code> هنگام ورود</td><td>برنامه منتشر نشده و این جیمیل در Test users نیست.</td></tr>
+<tr><td><span class="en">Client ID</span> نیامد</td><td>کلاینت ساخته نشده یا پروژه‌ی دیگری انتخاب شده (مرحله‌ی ۵).</td></tr>
+<tr><td>وصل نمی‌شود و پوشه‌ی درایو خالی است</td><td>گوشی به گوگل نمی‌رسد. در تنظیمات پنل سطح گزارش را <code>debug</code> بگذارید، کانفیگ تازه بگیرید و در v2rayNG از منوی <span class="en">Logcat</span> خط‌های <code>xdrive</code> را ببینید.</td></tr>
+<tr><td><code>connection refused 127.0.0.1:443</code> در لاگ گوشی</td><td>پنل قدیمی‌تر از 0.1.1 است؛ پنل را به‌روز کنید و کانفیگ تازه بدهید.</td></tr>
+<tr><td>یک‌باره همه قطع شدند</td><td>کلید گوگل باطل شده (حالت Testing و گذشت ۷ روز، یا لغو دسترسی). دوباره در پنل وارد شوید و کانفیگ‌ها را از نو بدهید.</td></tr>
+<tr><td>بعد از آپدیت قطع شد</td><td>نسخه‌ی اکس‌ری گوشی و سرور یکی نیست.</td></tr>
+</table>
+</body></html>
